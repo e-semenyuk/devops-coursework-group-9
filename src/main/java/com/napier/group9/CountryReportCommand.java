@@ -14,15 +14,17 @@ final class CountryReportCommand {
                 || "PB-02".equals(command) || "--countries-continent".equals(command)
                 || "PB-03".equals(command) || "--countries-region".equals(command)
                 || "PB-04".equals(command) || "--top-countries-world".equals(command)
-                || "PB-05".equals(command) || "--top-countries-continent".equals(command);
+                || "PB-05".equals(command) || "--top-countries-continent".equals(command)
+                || "PB-06".equals(command) || "--top-countries-region".equals(command);
     }
 
     static String usage() {
         return "Country reports: PB-01 (or --countries-world) | "
-            + "PB-02 (or --countries-continent) <continent> | "
-            + "PB-03 (or --countries-region) <region> | "
-            + "PB-04 (or --top-countries-world) <N> | "
-            + "PB-05 (or --top-countries-continent) <continent> <N>";
+                + "PB-02 (or --countries-continent) <continent> | "
+                + "PB-03 (or --countries-region) <region> | "
+                + "PB-04 (or --top-countries-world) <N> | "
+                + "PB-05 (or --top-countries-continent) <continent> <N> | "
+                + "PB-06 (or --top-countries-region) <region> <N>";
     }
 
     static int run(String[] args, CountryPopulationRepository repository,
@@ -51,6 +53,10 @@ final class CountryReportCommand {
                 case "PB-05", "--top-countries-continent" -> {
                     requireArguments(args, 3);
                     yield repository.findTopByContinent(args[1], parseLimit(args[2]));
+                }
+                case "PB-06", "--top-countries-region" -> {
+                    requireArguments(args, 3);
+                    yield repository.findTopByRegion(args[1], parseLimit(args[2]));
                 }
                 default -> throw new IllegalArgumentException(usage());
             };
