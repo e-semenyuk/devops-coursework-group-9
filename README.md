@@ -83,7 +83,7 @@ Additional members and formal Scrum roles will be recorded when confirmed by the
 
 ## Implemented reports
 
-**31 of 32 requirements have been implemented (96.9%).**
+**32 of 32 requirements have been implemented (100%).**
 
 | Requirement | Report | Implemented | Evidence |
 | --- | --- | --- | --- |
@@ -91,6 +91,7 @@ Additional members and formal Scrum roles will be recorded when confirmed by the
 | PB-02 | Countries in a continent by population | Yes | [Results](docs/reports/pb-02.md) |
 | PB-03 | Countries in a region by population | Yes | [Results](docs/reports/pb-03.md) |
 | PB-04 | Top N countries in the world by population | Yes | [Results](docs/reports/pb-04.md) |
+| PB-05 | Top N countries in a continent by population | Yes | [Results](docs/reports/pb-05.md) |
 | PB-06 | Top N countries in a region by population | Yes | [Results](docs/reports/pb-06.md) |
 | PB-07 | Cities in the world by population | Yes | [Results](docs/reports/pb-07.md) |
 | PB-08 | Cities in a continent by population | Yes | [Results](docs/reports/pb-08.md) |
