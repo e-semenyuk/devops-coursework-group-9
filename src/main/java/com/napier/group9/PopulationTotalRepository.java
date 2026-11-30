@@ -7,10 +7,21 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
-/** Retrieves population totals for selected geographic areas. */
+/**
+ * Repository for population-total reports across supported geographic areas.
+ *
+ * <p>Executes parameterised SQL queries against the world database and returns
+ * results as {@link PopulationTotal} values. Geographic filters are validated
+ * before database access, and unmatched areas are represented by
+ * {@link Optional#empty()}.</p>
+ */
 public final class PopulationTotalRepository {
     private final ConnectionFactory connections;
-
+    /**
+     * Creates a repository using the supplied database configuration.
+     *
+     * @param config database connection configuration
+     */
     public PopulationTotalRepository(DatabaseConfig config) {
         this(() -> DriverManager.getConnection(
                 config.jdbcUrl(), config.username(), config.password()));
@@ -217,7 +228,14 @@ public final class PopulationTotalRepository {
             }
         }
     }
-
+    /**
+     * Validates and normalises a geographic filter before it is used in a query.
+     *
+     * @param area supplied geographic value
+     * @param label label used in validation messages
+     * @return trimmed geographic value
+     * @throws IllegalArgumentException if the value is null or blank
+     */
     private static String requireArea(String area, String label) {
         if (area == null || area.isBlank()) {
             throw new IllegalArgumentException(label + " must not be blank.");

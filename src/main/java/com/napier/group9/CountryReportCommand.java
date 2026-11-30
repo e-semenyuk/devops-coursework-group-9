@@ -4,11 +4,26 @@ import java.io.PrintStream;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Exit codes: 0 success, 1 database error, 2 invalid input. */
+/**
+ * Handles country population report commands for world, continent,
+ * and region queries, including top-N variants.
+ *
+ * <p>The command validates input arguments, delegates data retrieval to
+ * {@link CountryPopulationRepository}, formats the result, and returns a
+ * consistent exit status.</p>
+ *
+ * <p>Exit codes: 0 = success, 1 = database error, 2 = invalid input.</p>
+ */
 final class CountryReportCommand {
     private CountryReportCommand() {
     }
 
+    /**
+     * Checks whether the supplied command belongs to the country reports.
+     *
+     * @param command command identifier or descriptive alias
+     * @return true when the command is supported
+     */
     static boolean supports(String command) {
         return "PB-01".equals(command) || "--countries-world".equals(command)
                 || "PB-02".equals(command) || "--countries-continent".equals(command)
@@ -18,6 +33,11 @@ final class CountryReportCommand {
                 || "PB-06".equals(command) || "--top-countries-region".equals(command);
     }
 
+    /**
+     * Returns the supported country-report command syntax.
+     *
+     * @return usage information for PB-01 through PB-06
+     */
     static String usage() {
         return "Country reports: PB-01 (or --countries-world) | "
                 + "PB-02 (or --countries-continent) <continent> | "
@@ -27,6 +47,19 @@ final class CountryReportCommand {
                 + "PB-06 (or --top-countries-region) <region> <N>";
     }
 
+    /**
+     * Validates and executes a country population report command.
+     *
+     * <p>The method selects the appropriate repository query, applies any
+     * requested population limit, formats the results, and converts validation
+     * or database failures into command exit codes.</p>
+     *
+     * @param args command-line arguments
+     * @param repository repository used to retrieve country population data
+     * @param output stream used for successful report output
+     * @param errors stream used for validation and database error messages
+     * @return 0 on success, 1 on database failure, or 2 on invalid input
+     */
     static int run(String[] args, CountryPopulationRepository repository,
                    PrintStream output, PrintStream errors) {
         try {
