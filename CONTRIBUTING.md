@@ -40,7 +40,7 @@ sequence:
 3. Promote the reviewed `develop` tip with a PR from `develop` to `release`. Require one independent review and green CI; do not push directly to `release`.
 4. Run `mvn clean verify`, build the Docker image, and run the documented report checks with the agreed world database. Keep commands and sample results as evidence.
 5. Promote the approved `release` tip with a PR from `release` to `master`. Merge with a merge commit only after teammate review and passing CI.
-6. Tag that exact `master` merge commit (for example, `v0.2.0`) and publish the GitHub release from the tag. The Maven version and tag must refer to the same release version.
+6. Create and push an annotated version tag (for example, `v0.2.0`) on that exact `master` merge commit. Match the Maven version. The **Publish release** workflow verifies the tag points to a commit on `master`, runs Maven verification with Java 17, and publishes the GitHub Release with `population-reporting-system.jar`. Check that the workflow succeeds and the JAR is listed under the release assets.
 7. Immediately open and merge a PR from `master` back into `develop`. This is required even if no file content changes, because it preserves the `master` release merge commit in `develop` ancestry.
 
 Do not rewrite existing merges, force-push protected branches, move published tags, or delete

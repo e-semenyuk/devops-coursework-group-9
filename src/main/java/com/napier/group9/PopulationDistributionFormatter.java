@@ -4,10 +4,23 @@ import java.io.PrintStream;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Formats population-distribution report results for command-line output.
+ *
+ * <p>Displays total, city, and non-city population values together with
+ * derived percentages. A warning is printed when the source data contains
+ * inconsistent city and country population totals.</p>
+ */
 public final class PopulationDistributionFormatter {
     private PopulationDistributionFormatter() {
     }
 
+    /**
+     * Writes a formatted population-distribution report to the supplied output stream.
+     *
+     * @param groups population-distribution records to display
+     * @param output destination for the formatted report
+     */
     public static void print(List<PopulationDistribution> groups, PrintStream output) {
         if (groups.isEmpty()) {
             output.println("No population data found.");

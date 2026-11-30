@@ -6,7 +6,7 @@
 
     <groupId>com.napier</groupId>
     <artifactId>population-reporting-system</artifactId>
-    <version>0.2.1</version>
+    <version>0.3.0</version>
     <name>Population Reporting System</name>
     <description>SET09803 DevOps Group 9 coursework</description>
 
