@@ -8,10 +8,20 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Retrieves population information for the five languages required by PB-32. */
+/**
+ * Repository for the PB-32 language population report.
+ *
+ * <p>Calculates the estimated number of speakers for the five required
+ * languages and provides the total world population used to determine
+ * each language's percentage of the world population.</p>
+ */
 public final class LanguagePopulationRepository {
     private final ConnectionFactory connections;
-
+    /**
+     * Creates a repository using the supplied database configuration.
+     *
+     * @param config database connection configuration
+     */
     public LanguagePopulationRepository(DatabaseConfig config) {
         this(() -> DriverManager.getConnection(
                 config.jdbcUrl(), config.username(), config.password()));

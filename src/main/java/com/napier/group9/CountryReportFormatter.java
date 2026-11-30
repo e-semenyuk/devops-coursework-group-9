@@ -4,10 +4,22 @@ import java.io.PrintStream;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Formats country population report results for command-line output.
+ *
+ * <p>Displays report headings, formats population values using grouped
+ * thousands, and substitutes {@code N/A} when a capital is unavailable.</p>
+ */
 public final class CountryReportFormatter {
     private CountryReportFormatter() {
     }
 
+    /**
+     * Writes a formatted country population report to the supplied output stream.
+     *
+     * @param countries country population records to display
+     * @param output destination for the formatted report
+     */
     public static void print(List<CountryPopulation> countries, PrintStream output) {
         if (countries.isEmpty()) {
             output.println("No countries found.");
