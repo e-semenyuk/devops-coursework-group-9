@@ -3,26 +3,25 @@
 [![Master CI](https://img.shields.io/github/actions/workflow/status/e-semenyuk/devops-coursework-group-9/ci.yml?branch=master&label=master)](https://github.com/e-semenyuk/devops-coursework-group-9/actions/workflows/ci.yml?query=branch%3Amaster)
 [![Develop CI](https://img.shields.io/github/actions/workflow/status/e-semenyuk/devops-coursework-group-9/ci.yml?branch=develop&label=develop)](https://github.com/e-semenyuk/devops-coursework-group-9/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![codecov](https://codecov.io/gh/e-semenyuk/devops-coursework-group-9/graph/badge.svg?branch=master)](https://codecov.io/gh/e-semenyuk/devops-coursework-group-9)
-![GitHub Release](https://img.shields.io/github/v/release/e-semenyuk/devops-coursework-group-9)
+[![GitHub Release](https://img.shields.io/github/v/release/e-semenyuk/devops-coursework-group-9)](https://github.com/e-semenyuk/devops-coursework-group-9/releases/latest)
 ![GitHub License](https://img.shields.io/github/license/e-semenyuk/devops-coursework-group-9)
 
 Coursework repository for **SET09803 DevOps Global Online**, **Group 9**.
 
-The application will query the provided MySQL `world` database and generate the 32 population reports defined in the coursework specification. Individual labs remain in each student's own repository; this repository contains only the assessed group coursework.
+The application queries the provided MySQL `world` database and generates the 32 population reports defined in the coursework specification. Individual labs remain in each student's own repository; this repository contains only the assessed group coursework.
 
 ## Current status
 
-The repository contains the agreed project foundation:
+The repository includes:
 
 - Java 17 and Maven build;
 - executable, self-contained JAR;
 - multi-stage Docker image;
 - MySQL development environment with Docker Compose;
-- GitHub Actions verification for Maven and Docker;
+- GitHub Actions verification for Maven, MySQL integration tests, and Docker;
+- tag-triggered GitHub Release publishing with the executable JAR;
 - GitFlow-compatible branch and contribution guidance;
 - reviewed product backlog and project documentation.
-
-Feature implementation will be assigned through GitHub Issues so every contribution is attributable and reviewable.
 
 ## Requirements
 
@@ -64,7 +63,7 @@ Place the coursework-provided SQL import file in `database/` before starting Com
 3. Keep commits small, meaningful, and authored by the person who did the work.
 4. Open a Pull Request into `develop` and link the issue with `Closes #<number>`.
 5. Obtain at least one team review and pass CI before merging.
-6. Promote each release through `develop` → `release` → `master` → `develop`; tag the released `master` merge commit and publish the GitHub release.
+6. Promote through `develop` → `release` → `master` using reviewed PRs. Push the version tag on the release merge commit in `master` to trigger GitHub Release publication with the JAR, then merge `master` back into `develop`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [Product Backlog](docs/PRODUCT_BACKLOG.md), [Project Plan](docs/PROJECT_PLAN.md), [Bug reporting](docs/BUG_REPORTING.md), and [Release Notes](docs/RELEASE_NOTES.md).
 
