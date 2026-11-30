@@ -8,9 +8,20 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Repository for country population reports.
+ *
+ * <p>Retrieves countries from the world database, optionally filtered by
+ * continent or region, and orders results by descending population.
+ * Country name and code are used as deterministic tie-breakers.</p>
+ */
 public final class CountryPopulationRepository {
     private final ConnectionFactory connections;
-
+    /**
+     * Creates a repository using the supplied database configuration.
+     *
+     * @param config database connection configuration
+     */
     public CountryPopulationRepository(DatabaseConfig config) {
         this(() -> DriverManager.getConnection(config.jdbcUrl(), config.username(), config.password()));
     }
@@ -19,6 +30,15 @@ public final class CountryPopulationRepository {
         this.connections = connections;
     }
 
+    /**
+     * Returns all countries ordered by descending population.
+     *
+     * <p>Country name and code are used as tie-breakers to keep the
+     * ordering deterministic.</p>
+     *
+     * @return all countries ordered by population
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findAllByPopulation() throws SQLException {
         String sql = """
                 SELECT country.Code, country.Name, country.Continent, country.Region,
@@ -45,6 +65,14 @@ public final class CountryPopulationRepository {
         }
     }
 
+    /**
+     * Returns the most populated countries up to the requested limit.
+     *
+     * @param limit maximum number of countries to return
+     * @return countries ordered by descending population
+     * @throws IllegalArgumentException if the limit is not positive
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findTopByPopulation(int limit) throws SQLException {
         if (limit <= 0) {
             throw new IllegalArgumentException("N must be a positive integer.");
@@ -76,6 +104,15 @@ public final class CountryPopulationRepository {
             }
         }
     }
+    /**
+     * Returns the most populated countries within a selected continent.
+     *
+     * @param continent continent name
+     * @param limit maximum number of countries to return
+     * @return countries in the selected continent ordered by descending population
+     * @throws IllegalArgumentException if the continent is blank or the limit is not positive
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findTopByContinent(
             String continent, int limit) throws SQLException {
         String selectedContinent = requireContinent(continent);
@@ -118,6 +155,14 @@ public final class CountryPopulationRepository {
         }
     }
 
+    /**
+     * Returns all countries within a selected continent.
+     *
+     * @param continent continent name
+     * @return countries in the selected continent ordered by descending population
+     * @throws IllegalArgumentException if the continent is null or blank
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findByContinent(String continent) throws SQLException {
         String sql = """
                 SELECT country.Code, country.Name, country.Continent, country.Region,
@@ -148,6 +193,14 @@ public final class CountryPopulationRepository {
         }
     }
 
+    /**
+     * Returns all countries within a selected region.
+     *
+     * @param region region name
+     * @return countries in the selected region ordered by descending population
+     * @throws IllegalArgumentException if the region is null or blank
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findByRegion(String region) throws SQLException {
         String sql = """
                 SELECT country.Code, country.Name, country.Continent, country.Region,
@@ -178,6 +231,15 @@ public final class CountryPopulationRepository {
         }
     }
 
+    /**
+     * Returns the most populated countries within a selected region.
+     *
+     * @param region region name
+     * @param limit maximum number of countries to return
+     * @return countries in the selected region ordered by descending population
+     * @throws IllegalArgumentException if the region is blank or the limit is not positive
+     * @throws SQLException if the database query fails
+     */
     public List<CountryPopulation> findTopByRegion(String region, int limit) throws SQLException {
         if (limit <= 0) {
             throw new IllegalArgumentException("N must be a positive integer.");

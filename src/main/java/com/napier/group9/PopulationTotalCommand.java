@@ -4,11 +4,25 @@ import java.io.PrintStream;
 import java.sql.SQLException;
 import java.util.Optional;
 
-/** Exit codes: 0 success, 1 database error, 2 invalid input. */
+/**
+ * Handles population-total report commands for world, continent, region,
+ * country, district, and city population queries.
+ *
+ * <p>The command validates input arguments, delegates data retrieval to
+ * {@link PopulationTotalRepository}, formats the result, and returns a
+ * consistent exit status.</p>
+ *
+ * <p>Exit codes: 0 = success, 1 = database error, 2 = invalid input.</p>
+ */
 final class PopulationTotalCommand {
     private PopulationTotalCommand() {
     }
-
+    /**
+     * Checks whether the supplied command belongs to the population-total reports.
+     *
+     * @param command command identifier or descriptive alias
+     * @return true when the command is supported
+     */
     static boolean supports(String command) {
         return "PB-26".equals(command)
                 || "--population-world".equals(command)
@@ -23,7 +37,11 @@ final class PopulationTotalCommand {
                 || "PB-31".equals(command)
                 || "--population-city".equals(command);
     }
-
+    /**
+     * Returns the supported population-total command syntax.
+     *
+     * @return usage information for PB-26 through PB-31
+     */
     static String usage() {
         return "Population totals: PB-26 (or --population-world) | "
                 + "PB-27 (or --population-continent) <continent> | "
@@ -32,6 +50,19 @@ final class PopulationTotalCommand {
                 + "PB-30 (or --population-district) <district> | "
                 + "PB-31 (or --population-city) <city>";
     }
+
+    /**
+     * Validates and executes a population-total command.
+     *
+     * <p>The method selects the appropriate repository query, formats the result,
+     * and converts validation or database failures into safe command exit codes.</p>
+     *
+     * @param args command-line arguments
+     * @param repository repository used to retrieve population data
+     * @param output stream used for successful report output
+     * @param errors stream used for validation and database error messages
+     * @return 0 on success, 1 on database failure, or 2 on invalid input
+     */
 
     static int run(String[] args, PopulationTotalRepository repository,
                    PrintStream output, PrintStream errors) {
