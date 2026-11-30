@@ -5,11 +5,22 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
-/** Application entry point for the Population Reporting System. */
+/**
+ * Application entry point for the Population Reporting System.
+ *
+ * <p>Routes command-line requests to the appropriate report command
+ * and provides a database health check for the Docker environment.</p>
+ */
+
 public final class App {
     private App() {
     }
-
+    /**
+     * Starts the command-line application and routes the supplied command
+     * to the appropriate report handler.
+     *
+     * @param args command-line arguments identifying the requested report
+     */
     public static void main(String[] args) {
         DatabaseConfig config = DatabaseConfig.fromEnvironment();
 
@@ -86,7 +97,15 @@ public final class App {
                 config.host(), config.port(), config.database(), config.username());
         System.out.println("Project foundation is ready. Report commands will be implemented through assigned issues.");
     }
-
+    /**
+     * Verifies that the configured database is reachable and can execute
+     * a simple query. This health check is used by the Docker environment
+     * to confirm communication between the application and MySQL.
+     *
+     * @param config database connection configuration
+     * @throws IllegalStateException if the database cannot be reached
+     *                               or returns an unexpected result
+     */
     private static void verifyDatabase(DatabaseConfig config) {
         try (Connection connection = DriverManager.getConnection(
                 config.jdbcUrl(), config.username(), config.password());

@@ -1,5 +1,22 @@
 # Release Notes
 
+## v0.3.0 — Complete Population Reporting
+
+Implements 32 of 32 coursework report requirements (100%). See the [implemented reports table](../README.md#implemented-reports) for commands and output evidence.
+
+### Reports added since v0.2.1
+
+- PB-02 to PB-06: country reports by continent or region, plus top-N country reports worldwide, by continent, and by region.
+- PB-07 to PB-12: city reports worldwide, by continent, region, country, and district, plus the worldwide top-N cities report.
+- PB-28 and PB-29: population totals for a selected region and country.
+
+### Testing, deployment, and documentation
+
+- Expanded the MySQL integration suite with city and country report checks and an empty-result case (#97).
+- Restored TCP connections for MySQL service health checks and fixture loading in CI (#107).
+- Added tag-triggered GitHub Release publishing with the executable JAR (#108).
+- Added package-level Java documentation and improved Javadoc for application classes (#109).
+
 ## v0.2.1 — Metadata and Documentation Correction
 
 - Corrected the Maven project version for the patch release.

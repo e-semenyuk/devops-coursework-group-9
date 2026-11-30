@@ -4,17 +4,37 @@ import java.io.PrintStream;
 import java.sql.SQLException;
 import java.util.List;
 
-/** Exit codes: 0 success, 1 database error, 2 invalid input. */
+/**
+ * Handles capital-city population report commands for world, continent,
+ * and region queries, including top-N variants.
+ *
+ * <p>The command validates input arguments, delegates data retrieval to
+ * {@link CapitalCityRepository}, formats the results, and returns a
+ * consistent exit status.</p>
+ *
+ * <p>Exit codes: 0 = success, 1 = database error, 2 = invalid input.</p>
+ */
 final class CapitalReportCommand {
     private CapitalReportCommand() {
     }
 
+    /**
+     * Checks whether the supplied command belongs to the capital-city reports.
+     *
+     * @param command command identifier
+     * @return true when the command is supported
+     */
     static boolean supports(String command) {
         return "--capitals-world".equals(command) || "--capitals-continent".equals(command)
                 || "--capitals-region".equals(command) || "--top-capitals-world".equals(command)
                 || "--top-capitals-continent".equals(command) || "--top-capitals-region".equals(command);
     }
 
+    /**
+     * Returns the supported capital-city report command syntax.
+     *
+     * @return usage information for capital-city reports
+     */
     static String usage() {
         return "Capital reports: --capitals-world | --capitals-continent <continent>"
                 + " | --capitals-region <region> | --top-capitals-world <N>"
@@ -22,6 +42,19 @@ final class CapitalReportCommand {
                 + " | --top-capitals-region <region> <N>";
     }
 
+    /**
+     * Validates and executes a capital-city population report command.
+     *
+     * <p>The method selects the appropriate repository query, applies any
+     * requested population limit, formats the results, and converts validation
+     * or database failures into command exit codes.</p>
+     *
+     * @param args command-line arguments
+     * @param repository repository used to retrieve capital-city population data
+     * @param output stream used for successful report output
+     * @param errors stream used for validation and database error messages
+     * @return 0 on success, 1 on database failure, or 2 on invalid input
+     */
     static int run(String[] args, CapitalCityRepository repository,
                    PrintStream output, PrintStream errors) {
         try {
